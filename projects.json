@@ -1,5 +1,11 @@
 [
   {
+    "title": "Logos",
+    "category": "Logos",
+    "subtitle": "Selected logo designs",
+    "image": "img/a3.webp"
+  },
+  {
     "title": "Pomiyo",
     "category": "Packaging",
     "subtitle": "Apricot jam packaging",
@@ -46,12 +52,6 @@
     "category": "Branding",
     "subtitle": "Brand identity",
     "image": "img/a4.webp"
-  },
-  {
-    "title": "Logos",
-    "category": "Logos",
-    "subtitle": "Selected logo designs",
-    "image": "img/a3.webp"
   },
   {
     "title": "AZ Moto & Abra Kebab",
