@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Portfolio manager</title>
+<style>
+body{margin:0;background:#4b0098;color:#fff;font:16px/1.5 system-ui,sans-serif;padding:28px;max-width:860px;margin:auto}
+h1{margin:0 0 4px}small,p{opacity:.85}
+.box{background:rgba(255,255,255,.14);border-radius:18px;padding:20px;margin:18px 0}
+label{display:block;margin:10px 0 4px;font-weight:600}
+input,select{width:100%;padding:10px;border-radius:10px;border:0;font:inherit}
+button{font:inherit;font-weight:600;padding:10px 20px;border-radius:40px;border:2px solid #fff;background:#fff;color:#4b0098;cursor:pointer;margin:6px 6px 0 0}
+button.g{background:transparent;color:#fff}
+.row{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.2);border-radius:12px;padding:8px 12px;margin:8px 0}
+.row img{width:64px;height:40px;object-fit:cover;border-radius:6px}.row b{flex:1}.row button{padding:4px 12px;margin:0}
+</style></head><body>
+<h1>Portfolio manager</h1>
+<p>Add a project, download the 2 things it gives you, upload them to GitHub. No code needed.</p>
+
+<div class="box"><h3>1. New project</h3>
+<label>Title</label><input id="t" placeholder="e.g. Pomiyo">
+<label>Category (pick one or type a new one)</label><input id="c" list="cats" placeholder="Packaging"><datalist id="cats"></datalist>
+<label>Short description</label><input id="s" placeholder="e.g. Apricot jam packaging">
+<label>Images (first one is the cover, extra ones show in the gallery)</label><input id="f" type="file" accept="image/*" multiple>
+<button id="add">Add project</button> <small id="msg"></small></div>
+
+<div class="box"><h3>2. Your projects</h3><div id="list"></div></div>
+
+<div class="box"><h3>3. Download and upload</h3>
+<button id="dj">Download projects.json</button><button id="di" class="g">Download new images</button>
+<p>On GitHub: open your repo → <b>img</b> folder → Add file → Upload files (the new images) → Commit.<br>
+Then open <b>projects.json</b> → delete its content → paste/upload the new one → Commit. The site updates in about a minute.</p></div>
+<script>
+let P=[],newFiles=[];const $=id=>document.getElementById(id);
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'project';
+fetch('projects.json').then(r=>r.json()).then(d=>{P=d;draw()}).catch(()=>$('msg').textContent='Open this page from your live site (not from a file) so it can read projects.json');
+function draw(){
+  $('cats').innerHTML=[...new Set(P.map(p=>p.category))].map(c=>`<option value="${c}">`).join('');
+  $('list').innerHTML=P.map((p,i)=>`<div class="row"><img src="${p.image}" alt=""><b>${p.title} <small>${p.category}</small></b><button data-a="up" data-i="${i}">↑</button><button data-a="dn" data-i="${i}">↓</button><button data-a="rm" data-i="${i}">Remove</button></div>`).join('')}
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;
+  if(a==='rm')P.splice(i,1);else{const j=a==='up'?i-1:i+1;if(j>=0&&j<P.length)[P[i],P[j]]=[P[j],P[i]]}draw()};
+function toWebp(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const w=Math.min(2000,im.width),c=document.createElement('canvas');c.width=w;c.height=Math.round(im.height*w/im.width);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>res(b),'image/webp',.82)};im.src=u})}
+$('add').onclick=async()=>{
+  const t=$('t').value.trim(),c=$('c').value.trim(),files=[...$('f').files];
+  if(!t||!c||!files.length){$('msg').textContent='Fill title, category and at least one image.';return}
+  $('msg').textContent='Processing…';const base=slug(t),paths=[];
+  for(let k=0;k<files.length;k++){const b=await toWebp(files[k]),name=`${base}${k?'-'+(k+1):''}.webp`;newFiles.push({name,b});paths.push('img/'+name)}
+  P.unshift({title:t,category:c,subtitle:$('s').value.trim(),image:paths[0],...(paths.length>1?{more:paths.slice(1)}:{})});
+  $('t').value=$('s').value='';$('f').value='';$('msg').textContent='Added at the top of the list.';draw()};
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+$('dj').onclick=()=>dl('projects.json',new Blob([JSON.stringify(P,null,2)],{type:'application/json'}));
+$('di').onclick=async()=>{for(const f of newFiles){dl(f.name,f.b);await new Promise(r=>setTimeout(r,400))}};
+</script></body></html>

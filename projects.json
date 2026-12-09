@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Pomiyo",
+    "category": "Packaging",
+    "subtitle": "Apricot jam packaging",
+    "image": "img/pomiyo.webp"
+  },
+  {
+    "title": "Torvia",
+    "category": "Packaging",
+    "subtitle": "Pasta box packaging",
+    "image": "img/torvia.webp"
+  },
+  {
+    "title": "Velmia",
+    "category": "Packaging",
+    "subtitle": "Hand cream tube packaging",
+    "image": "img/velmia.webp"
+  },
+  {
+    "title": "Olevao",
+    "category": "Packaging",
+    "subtitle": "Olive oil bottle packaging",
+    "image": "img/olevao.webp"
+  },
+  {
+    "title": "Nour & Nourishment",
+    "category": "Branding",
+    "subtitle": "Brand identity",
+    "image": "img/a7.webp"
+  },
+  {
+    "title": "Haya",
+    "category": "Branding",
+    "subtitle": "Brand identity",
+    "image": "img/a6.webp"
+  },
+  {
+    "title": "الركن النبيل",
+    "category": "Branding",
+    "subtitle": "Brand identity",
+    "image": "img/a5.webp"
+  },
+  {
+    "title": "Brew & Bloom",
+    "category": "Branding",
+    "subtitle": "Brand identity",
+    "image": "img/a4.webp"
+  },
+  {
+    "title": "Logos",
+    "category": "Logos",
+    "subtitle": "Selected logo designs",
+    "image": "img/a3.webp"
+  },
+  {
+    "title": "AZ Moto & Abra Kebab",
+    "category": "Social media",
+    "subtitle": "Social media",
+    "image": "img/a11.webp"
+  },
+  {
+    "title": "RH Avenir",
+    "category": "Social media",
+    "subtitle": "Social media",
+    "image": "img/a10.webp"
+  },
+  {
+    "title": "Soluker",
+    "category": "Social media",
+    "subtitle": "Social media",
+    "image": "img/a9.webp"
+  },
+  {
+    "title": "Social media & packaging",
+    "category": "Social media",
+    "subtitle": "Campaign visuals",
+    "image": "img/a8.webp"
+  }
+]

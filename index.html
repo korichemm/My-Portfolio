@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koriche Mohamed | Brand Identity Designer</title>
+<meta name="description" content="Portfolio of Koriche Mohamed, brand identity designer in Algiers and founder of Midad Studio: logos, branding, packaging and social media.">
+<link rel="icon" href="img/me.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a href="#top" class="brand">Koriche Mohamed</a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#contact" class="pill">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="stage">
+      <img src="img/hero-bg.webp" alt="" class="hero-img">
+      <img src="img/portfolio-writing.webp" alt="Portfolio" class="writing">
+    </div>
+    <a href="#about" class="scroll-cue" aria-label="Scroll to about"><span></span></a>
+  </section>
+
+  <section id="about" class="wrap about reveal">
+    <h2 class="big">Welcome to my world</h2>
+    <div class="about-grid">
+      <div class="card">
+        <h3>Koriche Mohamed</h3>
+        <p class="role">Brand identity designer</p>
+        <p>I'm a brand identity designer based in Algiers. I turn founders' ideas into cohesive visual systems: logos, packaging and social media. I founded Midad Studio in 2025 and have delivered 5+ complete brand identities.</p>
+      </div>
+      <img src="img/me.webp" alt="Koriche Mohamed" class="me">
+      <div class="side">
+        <div class="card">
+          <h3>Soft skills</h3>
+          <div class="skill"><span>Client communication</span><i data-v="70"></i></div>
+          <div class="skill"><span>Attention to detail</span><i data-v="90"></i></div>
+          <div class="skill"><span>Time management</span><i data-v="90"></i></div>
+        </div>
+        <div class="card">
+          <h3>I'm fluent in</h3>
+          <div class="tools"><span>Ai</span><span>Ps</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">My timeline</h3>
+    <ol class="timeline">
+      <li><b>University</b><span>Print projects</span></li>
+      <li><b>CreaZone</b><span>Dely Ibrahim</span></li>
+      <li><b>Midad Studio</b><span>Started in 2025</span></li>
+      <li><b>Digitkom</b><span>Dely Ibrahim</span></li>
+      <li class="now"><b>Freelancing</b><span>Today</span></li>
+    </ol>
+  </section>
+
+  <section id="work" class="wrap reveal">
+    <h2 class="big">Selected work</h2>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="contact" class="wrap contact reveal">
+    <h2 class="big">Let's build your brand</h2>
+    <p>Tell me about your project and I'll reply within a day or two.</p>
+    <div class="cta">
+      <!-- TODO: put your real email here -->
+      <a class="btn" href="mailto:your@email.com">Email me</a>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://instagram.com/midad_by_mohamed">Instagram</a>
+      <a class="btn ghost" href="tel:+213780385930">0780 38 59 30</a>
+    </div>
+  </section>
+</main>
+
+<footer>Koriche Mohamed · Midad Studio · Algiers</footer>
+
+<div class="lb" id="lb" hidden>
+  <button class="x" aria-label="Close">×</button>
+  <button class="nv p" aria-label="Previous">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="nv n" aria-label="Next">›</button>
+</div>
+</body>
+</html>
