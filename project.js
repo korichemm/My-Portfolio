@@ -11,6 +11,13 @@ fetch('projects.json').then(r=>r.json()).then(all=>{
   root.innerHTML=`<p class="eyebrow">${esc(p.category)}</p><h1 class="big">${esc(p.title)}</h1><p class="lead">${esc(p.subtitle)}</p>
   <div class="pgal">${imgs.map(s=>`<a href="${esc(s)}" target="_blank" rel="noopener"><img src="${esc(s)}" alt="${esc(p.title)}"></a>`).join('')}</div>
   <div class="story">${blocks.map(b=>`<div class="card"><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p></div>`).join('')}</div>
-  ${p.board?`<p class="board"><a href="${esc(p.board)}" target="_blank" rel="noopener">View the original presentation board</a></p>`:''}
+  
   <div class="pn"><a class="btn ghost" href="project.html?p=${encodeURIComponent(pr.slug)}">\u2190 ${esc(pr.title)}</a><a class="btn" href="index.html#work">All work</a><a class="btn ghost" href="project.html?p=${encodeURIComponent(nx.slug)}">${esc(nx.title)} \u2192</a></div>`;
 }).catch(()=>{root.innerHTML='<p>Could not load projects.json.</p>'});
+
+// lay out images by shape: wide ones span the row, a lone last square is centered
+document.addEventListener('load',()=>{},true);
+const lay=()=>{const g=document.querySelector('.pgal');if(!g)return;const a=[...g.children];if(!a.every(x=>x.firstChild.complete))return;
+  a.forEach(x=>x.classList.toggle('wide',x.firstChild.naturalWidth/x.firstChild.naturalHeight>1.5));
+  const sq=a.filter(x=>!x.classList.contains('wide'));a.forEach(x=>x.classList.remove('solo'));if(sq.length%2)sq[sq.length-1].classList.add('solo')};
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG')lay()},true);

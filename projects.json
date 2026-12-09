@@ -7,10 +7,8 @@
     "slug": "pomiyo",
     "pages": [
       "img/pomiyo-1.webp",
-      "img/pomiyo-2.webp",
-      "img/pomiyo-3.webp"
+      "img/pomiyo-2.webp"
     ],
-    "board": "img/pomiyo.webp",
     "client": "A jam workshop wants to launch packaging that stands out easily on a crowded shelf. Apricot should be presented as the main flavor, with the fruit content clearly highlighted, without exaggerating the rustic aesthetic.",
     "audience": "Young families looking for an appealing, straightforward breakfast product, sold in grocery stores and small retail shops.",
     "goal": "Balance the fruit imagery, product name, and small label text that wraps around the glass jar.",
@@ -26,7 +24,6 @@
       "img/torvia-1.webp",
       "img/torvia-2.webp"
     ],
-    "board": "img/torvia.webp",
     "client": "A pasta brand is launching a new product line. The brand should stand out within a future product range. The visual identity must distinguish the different pack formats while relying on the brand name and a strong visual symbol.",
     "audience": "Families and people who enjoy quick cooking; supermarkets and convenience stores.",
     "goal": "Create a box design that is easy to recognize from both the front and the side, even when displayed in different orientations.",
@@ -40,9 +37,9 @@
     "slug": "velmia",
     "pages": [
       "img/velmia-1.webp",
-      "img/velmia-2.webp"
+      "img/velmia-2.webp",
+      "img/velmia-3.webp"
     ],
-    "board": "img/velmia.webp",
     "client": "A care brand wants a daily pocket-sized product. The packaging has limited space, and the ingredients and warnings must remain readable.",
     "audience": "Employees and students who carry a small cream in their bag; sold in care shops.",
     "goal": "Organize a small interface that appears informative without making medical claims.",
@@ -58,7 +55,6 @@
       "img/olevao-1.webp",
       "img/olevao-2.webp"
     ],
-    "board": "img/olevao.webp",
     "client": "An olive oil producer wants to introduce premium packaging for everyday use. The product should have a contemporary identity focused on the product itself, with space for harvest-season information.",
     "audience": "Olive oil enthusiasts aged 30–55, gourmet food stores, and seasonal gift shops.",
     "goal": "Create a premium, minimalist front label with a refined back label that presents information clearly and maintains visual consistency.",

@@ -94,15 +94,18 @@ footer{text-align:center;padding:60px 20px 40px;opacity:.7;font-size:14px}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr}.me{max-width:420px}.timeline{flex-direction:column;gap:22px;padding:0 0 0 34px}.timeline::before{top:0;bottom:0;left:8px;right:auto;width:3px;height:auto;transform-origin:top;transform:scaleY(0)}.in .timeline::before{transform:none}.timeline li::before{top:4px;left:-34px}.nav{padding:12px 16px}.nav nav{gap:12px;font-size:15px}.brand{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.writing{-webkit-mask-position:0 0;mask-position:0 0}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.skill i::after{width:calc(var(--v)*1%)}}
 
-.item .more{display:inline-block;margin-top:6px;font:600 14px Fredoka;color:#fff;opacity:.95;transition:transform .25s}
+.item .more{display:block;margin-top:8px;font:600 14px Fredoka;color:#fff;opacity:.95;transition:transform .25s}
 .item:hover .more{transform:translateX(5px)}
 .proj{padding-top:110px}
 .eyebrow{margin:0;text-transform:uppercase;letter-spacing:.14em;font-size:14px;opacity:.8}
 .proj .big{margin:6px 0 8px}.lead{margin:0 0 30px;font-size:19px;opacity:.9}
-.pgal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.pgal{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
 .pgal img{width:100%;display:block;border-radius:22px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .pgal a:hover img{transform:scale(1.015)}
 .story{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:34px}
 .story .card h3{font-size:18px;margin:0 0 10px}.story .card p{margin:0}
 .board{margin:26px 0 0}.pn{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:46px}
 @media(max-width:700px){.lb .nv{display:none}.item .m{padding:14px 16px}.proj{padding-top:96px}.pn .btn{flex:1;text-align:center;padding:12px 10px}}
+.pgal a.wide{grid-column:1/-1}
+.pgal a.solo{grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}
+@media(max-width:700px){.pgal{grid-template-columns:1fr}.pgal a.solo{width:100%}}
