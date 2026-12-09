@@ -6,7 +6,7 @@ body{margin:0;background:#4b0098;color:#fff;font:16px/1.5 system-ui,sans-serif;p
 h1{margin:0 0 4px}small,p{opacity:.85}
 .box{background:rgba(255,255,255,.14);border-radius:18px;padding:20px;margin:18px 0}
 label{display:block;margin:10px 0 4px;font-weight:600}
-input,select{width:100%;padding:10px;border-radius:10px;border:0;font:inherit}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:0;font:inherit}
 button{font:inherit;font-weight:600;padding:10px 20px;border-radius:40px;border:2px solid #fff;background:#fff;color:#4b0098;cursor:pointer;margin:6px 6px 0 0}
 button.g{background:transparent;color:#fff}
 .row{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.2);border-radius:12px;padding:8px 12px;margin:8px 0}
@@ -19,6 +19,11 @@ button.g{background:transparent;color:#fff}
 <label>Title</label><input id="t" placeholder="e.g. Pomiyo">
 <label>Category (pick one or type a new one)</label><input id="c" list="cats" placeholder="Packaging"><datalist id="cats"></datalist>
 <label>Short description</label><input id="s" placeholder="e.g. Apricot jam packaging">
+<details><summary>Optional: project story (creates a full project page)</summary>
+<label>The client and the project</label><textarea id="cl" rows="3"></textarea>
+<label>Target audience and sales channel</label><textarea id="au" rows="2"></textarea>
+<label>What the design needs to achieve</label><textarea id="go" rows="2"></textarea>
+<label>Proposed design direction</label><textarea id="di" rows="2"></textarea></details>
 <label>Images (first one is the cover, extra ones show in the gallery)</label><input id="f" type="file" accept="image/*" multiple>
 <button id="add">Add project</button> <small id="msg"></small></div>
 
@@ -43,7 +48,9 @@ $('add').onclick=async()=>{
   if(!t||!c||!files.length){$('msg').textContent='Fill title, category and at least one image.';return}
   $('msg').textContent='Processing…';const base=slug(t),paths=[];
   for(let k=0;k<files.length;k++){const b=await toWebp(files[k]),name=`${base}${k?'-'+(k+1):''}.webp`;newFiles.push({name,b});paths.push('img/'+name)}
-  P.unshift({title:t,category:c,subtitle:$('s').value.trim(),image:paths[0],...(paths.length>1?{more:paths.slice(1)}:{})});
+  const tx={client:$('cl').value.trim(),audience:$('au').value.trim(),goal:$('go').value.trim(),direction:$('di').value.trim()},story=Object.values(tx).some(v=>v);
+  P.unshift({title:t,category:c,subtitle:$('s').value.trim(),image:paths[0],...(paths.length>1?{more:paths.slice(1)}:{}),...(story?{slug:base,...tx}:{})});
+  ['cl','au','go','di'].forEach(k=>$(k).value='');
   $('t').value=$('s').value='';$('f').value='';$('msg').textContent='Added at the top of the list.';draw()};
 function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
 $('dj').onclick=()=>dl('projects.json',new Blob([JSON.stringify(P,null,2)],{type:'application/json'}));
