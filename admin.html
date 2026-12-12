@@ -19,7 +19,7 @@ button.g{background:transparent;color:#fff}
 <label>Title</label><input id="t" placeholder="e.g. Pomiyo">
 <label>Category (pick one or type a new one)</label><input id="c" list="cats" placeholder="Packaging"><datalist id="cats"></datalist>
 <label>Short description</label><input id="s" placeholder="e.g. Apricot jam packaging">
-<details><summary>Optional: project story (creates a full project page)</summary>
+<details><summary>Optional: project story (shows an info button in the viewer)</summary>
 <label>The client and the project</label><textarea id="cl" rows="3"></textarea>
 <label>Target audience and sales channel</label><textarea id="au" rows="2"></textarea>
 <label>What the design needs to achieve</label><textarea id="go" rows="2"></textarea>
@@ -36,7 +36,7 @@ Then open <b>projects.json</b> → delete its content → paste/upload the new o
 <script>
 let P=[],newFiles=[];const $=id=>document.getElementById(id);
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'project';
-fetch('projects.json').then(r=>r.json()).then(d=>{P=d;draw()}).catch(()=>$('msg').textContent='Open this page from your live site (not from a file) so it can read projects.json');
+fetch('projects.json?v='+Date.now()).then(r=>r.json()).then(d=>{P=d;draw()}).catch(()=>$('msg').textContent='Open this page from your live site (not from a file) so it can read projects.json');
 function draw(){
   $('cats').innerHTML=[...new Set(P.map(p=>p.category))].map(c=>`<option value="${c}">`).join('');
   $('list').innerHTML=P.map((p,i)=>`<div class="row"><img src="${p.image}" alt=""><b>${p.title} <small>${p.category}</small></b><button data-a="up" data-i="${i}">↑</button><button data-a="dn" data-i="${i}">↓</button><button data-a="rm" data-i="${i}">Remove</button></div>`).join('')}

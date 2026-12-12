@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script defer src="stars.js"></script>
-<script defer src="script.js"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="stars.js?v=3"></script>
+<script defer src="script.js?v=3"></script>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -87,11 +87,18 @@
 
 <footer>Koriche Mohamed · Midad Studio · Algiers</footer>
 
-<div class="lb" id="lb" hidden>
-  <button class="x" aria-label="Close">×</button>
-  <button class="nv p" aria-label="Previous">‹</button>
-  <figure><img alt=""><figcaption></figcaption><p class="hint">Pinch or double-tap to zoom, swipe for next</p></figure>
-  <button class="nv n" aria-label="Next">›</button>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Project viewer">
+  <div class="stage"><img alt="" draggable="false"></div>
+  <div class="bar"><span class="count"></span>
+    <div class="tools">
+      <button class="inf" aria-label="Project info" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
+      <button class="x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <button class="nv p" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="nv n" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="info" hidden></div>
+  <p class="tip" hidden>Turn your phone sideways for a bigger view</p>
 </div>
 </body>
 </html>
