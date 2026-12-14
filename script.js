@@ -12,14 +12,14 @@ function render(){
   });
 }
 // full-screen viewer: landscape artboards are turned sideways on phones
-const lb=document.getElementById('lb'),stg=lb.querySelector('.stage'),im=stg.querySelector('img'),cnt=lb.querySelector('.count'),infB=lb.querySelector('.inf'),info=lb.querySelector('.info'),tip=lb.querySelector('.tip'),pv=lb.querySelector('.p'),nx=lb.querySelector('.n');
+const lb=document.getElementById('lb'),stg=lb.querySelector('.vs'),im=stg.querySelector('img'),cnt=lb.querySelector('.count'),infB=lb.querySelector('.inf'),info=lb.querySelector('.info'),tip=lb.querySelector('.tip'),pv=lb.querySelector('.p'),nx=lb.querySelector('.n');
 let cur=0,sc=1,tx=0,ty=0,d0=0,sc0=1,st=null,moved=false,lastTap=0,rot=false,isOpen=false;const pts=new Map();
 const apply=()=>{im.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`};
 const reset=()=>{sc=1;tx=ty=0;apply()};
 const story=w=>[['The client and the project',w.client],['Target audience and sales channel',w.audience],['What the design needs to achieve',w.goal],['Proposed design direction',w.direction]].filter(b=>b[1]);
 function layout(){
   const nw=im.naturalWidth,nh=im.naturalHeight;
-  rot=!!nw&&matchMedia('(orientation:portrait)').matches&&innerWidth<=900&&nw/nh>1.2;
+  rot=!!nw&&matchMedia('(pointer:coarse)').matches&&matchMedia('(orientation:portrait)').matches&&innerWidth<=900&&nw/nh>1.2;
   lb.classList.toggle('rot',rot);
   stg.style.cssText=rot?`width:${innerHeight}px;height:${innerWidth}px;transform:translateX(${innerWidth}px) rotate(90deg)`:'';
   reset();
@@ -29,7 +29,7 @@ function show(i){
   cur=i;const s=slides[i];
   im.style.opacity=0;im.onload=()=>{layout();im.style.opacity=1};im.src=s.src;im.alt=s.t;
   if(im.complete&&im.naturalWidth){layout();im.style.opacity=1}
-  cnt.textContent=slides.length>1?`${i+1} / ${slides.length}`:'';
+  cnt.textContent=s.t+(slides.length>1?`  \u00b7  ${i+1} / ${slides.length}`:'');
   pv.hidden=nx.hidden=slides.length<2;
   infB.hidden=!s.story.length;info.hidden=true;
   info.innerHTML=s.story.length?`<h4>${esc(s.t)}</h4>`+s.story.map(b=>`<h5>${esc(b[0])}</h5><p>${esc(b[1])}</p>`).join(''):'';
@@ -66,10 +66,13 @@ im.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.
   else if(Math.abs(loc(e).x)>8)moved=true});
 const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);const d=loc(e);
   if(sc===1&&Math.abs(d.x)>60&&!pts.size&&slides.length>1){step(d.x<0?1:-1);return}
+  if(!moved&&sc===1&&!rot&&matchMedia('(pointer:fine)').matches){const r=im.getBoundingClientRect(),k=Math.min(r.width/im.naturalWidth,r.height/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k,x=r.left+(r.width-w)/2,y=r.top+(r.height-h)/2;
+    if(e.clientX<x||e.clientX>x+w||e.clientY<y||e.clientY>y+h){close();return}}
   if(!moved){const n=Date.now();if(n-lastTap<300){sc=sc>1?1:2.5;tx=ty=0;apply()}lastTap=n}
   if(sc<1.05)reset()};
 im.addEventListener('pointerup',up);im.addEventListener('pointercancel',up);
-im.addEventListener('wheel',e=>{e.preventDefault();sc=Math.min(5,Math.max(1,sc*(e.deltaY<0?1.15:.87)));if(sc===1)tx=ty=0;apply()},{passive:false});
+im.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();sc=Math.min(5,Math.max(1,sc*(e.deltaY<0?1.15:.87)));if(sc===1)tx=ty=0;apply()},{passive:false});
+lb.addEventListener('click',e=>{if((e.target===lb||e.target===stg)&&matchMedia('(pointer:fine)').matches)close()});
 lb.querySelector('.x').onclick=close;pv.onclick=()=>step(-1);nx.onclick=()=>step(1);infB.onclick=()=>{info.hidden=!info.hidden};
 addEventListener('keydown',e=>{if(lb.hidden&&sheet.hidden)return;if(e.key==='Escape')close();if(lb.hidden)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 addEventListener('resize',()=>{if(!lb.hidden)layout()});addEventListener('orientationchange',()=>setTimeout(()=>{if(!lb.hidden)layout()},250));
